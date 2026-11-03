@@ -1,13 +1,22 @@
+# Releasing the CSD webapp
 
-Releasing an edition of CSD
-===========================
+```shell
+git clone https://github.com/clld/csd
+cd csd
+pip install -e .[test]
+```
 
-1. Make sure all tests pass.
-2. Freeze the database (on the local machine).
-3. Push all local changes to the GitHub repos.
-4. Create the downloads (on the local machine).
-5. Deploy to production.
-6. Copy the downloads to production.
-7. Create a release of the git repos.
+```shell
+pytest
+```
 
-- 
+Store the tested requirements:
+```shell
+pip freeze > requirements.txt
+```
+
+Store a db dump:
+```shell
+pg_dump -xO --compress gzip:9 csd > csd.sql.gz
+```
+
